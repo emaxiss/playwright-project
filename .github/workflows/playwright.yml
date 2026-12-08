@@ -28,8 +28,6 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.59.1-noble
       env:
-        # Firefox in the container refuses to start as root unless HOME is /root.
-        HOME: /root
     strategy:
       fail-fast: false
       matrix:
@@ -39,6 +37,9 @@ jobs:
       - uses: ./.github/actions/install-dependencies
 
       - name: Run Tests
+        # GitHub overrides a container-level HOME with /github/home, so set it on the step.
+        env:
+          HOME: /root
         run: npx playwright test --shard=${{ matrix.shard }}/3
 
       - name: Upload Blob Report
