@@ -9,7 +9,7 @@ on:
 jobs:
   checks:
     name: Typecheck and format
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/install-dependencies
@@ -22,7 +22,7 @@ jobs:
 
   test:
     name: Tests (shard ${{ matrix.shard }} of 3)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -59,7 +59,7 @@ jobs:
 
   report:
     name: Merge reports
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: test
     if: always()
     steps:
