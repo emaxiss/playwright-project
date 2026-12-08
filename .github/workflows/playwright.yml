@@ -27,7 +27,6 @@ jobs:
     # runs `playwright install`, which hung on some runners.
     container:
       image: mcr.microsoft.com/playwright:v1.59.1-noble
-      env:
     strategy:
       fail-fast: false
       matrix:
