@@ -23,6 +23,10 @@ jobs:
   test:
     name: Tests (shard ${{ matrix.shard }} of 3)
     runs-on: ubuntu-24.04
+    # Browsers and system deps are preinstalled in this image, so CI no longer
+    # runs `playwright install`, which hung on some runners.
+    container:
+      image: mcr.microsoft.com/playwright:v1.59.1-noble
     strategy:
       fail-fast: false
       matrix:
@@ -30,21 +34,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/install-dependencies
-
-      - name: Cache Playwright Binaries
-        uses: actions/cache@v4
-        id: playwright-cache
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
-
-      - name: Install Playwright Browsers
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps
-
-      - name: Install System Dependencies
-        if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: npx playwright install-deps
 
       - name: Run Tests
         run: npx playwright test --shard=${{ matrix.shard }}/3
